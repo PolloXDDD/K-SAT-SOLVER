@@ -22,6 +22,9 @@ NAMES = {
 }
 COLORS = {
     "auto": ACCENT, "adaptive": "#0875C6", "vsids": "#5E4BAD",
+    "input": "#BD5326", "ranked": "#6B7891", "fixed": "#80612A", "dpll": "#293C58",
+    "negative": "#2A6572", "glue": "#758514", "alternate": "#9E3F7A",
+    "no-minimize": "#784B35", "no-restart": "#BC3141", "no-reduce": "#557C4D",
     "cadical": "#BC4C16", "minisat": "#905021", "kissat": "#AE2468", "vector": "#9D5116",
 }
 FAMILIES = {
@@ -77,7 +80,7 @@ def scores(directory, meta, title):
         y = 146 + 39 * i
         key = row["solver"]
         score = float(row["par2_mean_s"])
-        color = COLORS.get(key, "#7892AD")
+        color = COLORS[key] if key in ("vsids", "auto", "adaptive", "cadical", "kissat", "minisat") else "#7892AD"
         width = 385 * score / worst
         fig.text(32, y, NAMES[key], 15, weight=600)
         fig.rect(225, y - 14, width, 17, color, 3)

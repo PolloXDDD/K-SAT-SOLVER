@@ -163,3 +163,31 @@ proof coverage and log integrity only. Use `--proofs ksat` or `--proofs all`
 to regenerate and verify the actual refutations, optionally with `--identical`
 to compare their bytes. Replay with proof generation requires built binaries.
 Different compilers can produce different valid search traces.
+
+## Offline results explorer
+
+Use the standard-library generator on an audited bundle. It embeds the trial
+data, CSS and JavaScript in one HTML file. A browser can display it without
+a server or external scripts.
+
+```sh
+python3 bench/explorer.py results/development --out build/development.html
+python3 bench/figures.py results/development
+```
+
+Choose a family, known answer and round. Select a legend label to emphasize
+one curve, sort the per-input scores or select an input to see recorded
+wall time, CPU time, peak RSS, verdict and proof producers. The export
+button writes a CSV of the selected trials. The table search only narrows
+the inspection list.
+
+The wall-limit slider is a **rescore** using the recorded completion times.
+It cannot extrapolate beyond the measured limit. A solution returned after a
+shortened limit now contributes twice the shorter limit. The observed memory
+and raw trial rows stay unchanged. Cases with no solver finish have no
+certificate in this run, even when their theoretical status is known.
+
+To test the optional interface, install Python Playwright and Chromium and
+run `PYTHONPATH=bench python3 tests/viewer.py results/development`. This
+checks the desktop and mobile layouts, CSV agreement, filters, detail view
+and downloads. Neither dependency is needed to build or use the report.

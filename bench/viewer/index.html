@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-SAT-SOLVER · Experimental results</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <path d="M5 3v22M5 15 20 3M8 13l14 12" stroke="currentColor" stroke-width="3.7" fill="none"/>
+      <rect x="19" y="10" width="7" height="7" fill="#5de1c3"/></svg>K-SAT-SOLVER</div>
+    <div class="tools"><span id="revision"></span><a id="source" target="_blank" rel="noreferrer">Source code</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="kicker" id="suite"></p><h1>Solver comparison</h1>
+      <p class="hint" id="description"></p></div>
+    <button id="download">Export selection ↓</button>
+  </div>
+  <section class="filters" aria-label="Select benchmark inputs">
+    <label>Family<select id="family"></select></label>
+    <label>Known answer<select id="answer"><option value="all">SAT and UNSAT</option>
+    <option>SAT</option><option>UNSAT</option></select></label>
+    <label>Round<select id="round"><option value="all">All rounds</option></select></label>
+    <label class="budget"><span>Wall limit <output id="budgetValue" for="budget"></output></span>
+      <input type="range" id="budget" step="1" min="0" max="100" value="100"></label>
+    <button id="reset" class="link">Reset</button>
+  </section>
+  <p id="scenario" role="status"></p>
+  <section class="card">
+    <div class="head"><div><h2>Answers over time</h2><p>Mean inputs solved per round. Higher curves finish more cases sooner.</p></div>
+      <strong id="count"></strong></div>
+    <div class="chart" id="curve"></div>
+    <div class="legend" id="legend"></div>
+    <div class="ranking scroll" tabindex="0" aria-label="Solver ranking">
+      <table><thead><tr><th>Solver or policy</th><th>Mean PAR-2 <small>s</small></th>
+        <th>Solved trials</th><th>All rounds</th><th>Unsolved</th>
+        <th>Median RSS <small>MiB</small></th><th>Max RSS <small>MiB</small></th></tr></thead>
+        <tbody id="leaders"></tbody></table>
+    </div>
+    <p class="note">Lower PAR-2 is better. Every unsolved run costs twice the selected limit.
+      “All rounds” counts inputs solved in every selected round. RSS includes timed-out processes.</p>
+  </section>
+  <section class="card">
+    <div class="head"><div><h2>Instance results</h2>
+      <p>Mean PAR-2 in seconds for each input. Choose an input to inspect its trials. The answer column shows its known label.</p></div>
+      <label class="search"><span>Find an input</span><input id="search" type="search" placeholder="Search by name"></label></div>
+    <div class="scroll" tabindex="0" aria-label="Per-input scores"><table>
+      <thead id="caseColumns"></thead><tbody id="cases"></tbody></table></div>
+    <div class="pages"><span id="pageLabel"></span><div>
+      <button class="secondary" id="prev">← Previous</button><button class="secondary" id="next">Next →</button></div></div>
+  </section>
+  <section class="method">
+    <h2>How to read this experiment</h2>
+    <p id="method"></p>
+    <p>Models were checked clause by clause. UNSAT results were checked with refutations from
+      proof-capable solvers. A proof confirms the input’s status. It does not certify a different
+      program’s internal steps. Trial timing excludes proof generation and verification.</p>
+    <p>These local experiments use a smaller budget and different inputs from SAT Competition 2024.
+      Tiny measurements include process startup. The slider can only shorten the original budget.</p>
+    <a id="protocol" target="_blank" rel="noreferrer">Read the full benchmark protocol</a>
+  </section>
+</main>
+<dialog id="details" aria-labelledby="detailTitle">
+  <div class="head"><h2 id="detailTitle"></h2><button class="secondary" id="close">Close ×</button></div>
+  <p id="detailInfo"></p><div class="scroll"><table><thead><tr><th>Solver</th><th>Round</th>
+  <th>Observed result</th><th>Wall s</th><th>CPU s</th><th>RSS MiB</th></tr></thead>
+  <tbody id="detailRows"></tbody></table></div><p class="note" id="detailProof"></p>
+</dialog>
+<script id="data" type="application/json">/*RESULTS*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

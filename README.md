@@ -86,3 +86,9 @@ python3 bench/replay.py results/development
 # With the reference tools installed, also regenerate all 17 proof traces.
 python3 bench/replay.py results/development --proofs all
 ```
+
+For an offline interactive report, run
+`python3 bench/explorer.py results/development --out build/development.html`
+and open the generated file in a browser. Filter results, inspect trial
+measurements, export a CSV or rescore at a shorter timeout. This uses the
+published data and needs no server.
