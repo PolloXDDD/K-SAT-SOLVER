@@ -1,0 +1,7 @@
+scope,baseline,candidate,both,only_baseline,only_candidate,neither,floor_s,above_floor,geomean_baseline_over_candidate
+all,vsids,adaptive,28,1,2,1,0.02,13,0.533248665
+all,vsids,auto,29,0,2,1,0.02,14,1.009318794
+all,vsids,ranked,29,0,0,3,0.02,16,0.788048786
+all,adaptive,auto,30,0,1,1,0.02,14,1.706923387
+all,adaptive,ranked,28,2,1,1,0.02,12,1.325518053
+all,adaptive,vsids,28,2,1,1,0.02,13,1.875297709

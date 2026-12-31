@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 635" width="1000" height="635" role="img" aria-labelledby="title desc">
+<title id="title">Development comparison</title><desc id="desc">32 inputs   /   3 rounds   /   2 s per run   /   Lower PAR-2 is better</desc>
+<rect width="100%" height="100%" fill="#FFFFFF" rx="12"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182B43">
+<text x="32" y="42" font-size="25" fill="#182B43" text-anchor="start" font-weight="700">Development comparison</text>
+<text x="32" y="71" font-size="15" fill="#526479" text-anchor="start" font-weight="400">32 inputs   /   3 rounds   /   2 s per run   /   Lower PAR-2 is better</text>
+<text x="32" y="108" font-size="14" fill="#526479" text-anchor="start" font-weight="700">Solver or policy</text>
+<text x="225" y="108" font-size="14" fill="#526479" text-anchor="start" font-weight="700">Mean PAR-2 (s)</text>
+<text x="818" y="108" font-size="14" fill="#526479" text-anchor="end" font-weight="700">Solved trials</text>
+<text x="966" y="108" font-size="14" fill="#526479" text-anchor="end" font-weight="700">Max RSS (MiB)</text>
+<path d="M32,120 L968,120" fill="none" stroke="#DCE4ED" stroke-width="1"/>
+<text x="32" y="146" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">K · Adaptive</text>
+<rect x="225" y="132" width="94.266" height="17" fill="#0875C6" rx="3"/>
+<text x="330.266" y="146" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.4391</text>
+<text x="818" y="146" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">90 / 96</text>
+<text x="966" y="146" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">35.6</text>
+<text x="32" y="185" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Alternate</text>
+<rect x="225" y="171" width="101.982" height="17" fill="#7892AD" rx="3"/>
+<text x="337.982" y="185" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.4751</text>
+<text x="818" y="185" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">90 / 96</text>
+<text x="966" y="185" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.1</text>
+<text x="32" y="224" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">K · VSIDS</text>
+<rect x="225" y="210" width="107.838" height="17" fill="#5E4BAD" rx="3"/>
+<text x="343.838" y="224" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.5024</text>
+<text x="818" y="224" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="224" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.0</text>
+<text x="32" y="263" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Glue restarts</text>
+<rect x="225" y="249" width="109.8" height="17" fill="#7892AD" rx="3"/>
+<text x="345.8" y="263" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.5115</text>
+<text x="818" y="263" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="263" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">35.6</text>
+<text x="32" y="302" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Ranked</text>
+<rect x="225" y="288" width="116.732" height="17" fill="#7892AD" rx="3"/>
+<text x="352.732" y="302" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.5438</text>
+<text x="818" y="302" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="302" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.0</text>
+<text x="32" y="341" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Negative phase</text>
+<rect x="225" y="327" width="118.273" height="17" fill="#7892AD" rx="3"/>
+<text x="354.273" y="341" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.5510</text>
+<text x="818" y="341" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="341" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.0</text>
+<text x="32" y="380" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">No restarts</text>
+<rect x="225" y="366" width="141.326" height="17" fill="#7892AD" rx="3"/>
+<text x="377.326" y="380" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.6584</text>
+<text x="818" y="380" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">84 / 96</text>
+<text x="966" y="380" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">42.6</text>
+<text x="32" y="419" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">No minimization</text>
+<rect x="225" y="405" width="141.86" height="17" fill="#7892AD" rx="3"/>
+<text x="377.86" y="419" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.6608</text>
+<text x="818" y="419" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">84 / 96</text>
+<text x="966" y="419" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.3</text>
+<text x="32" y="458" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">No reduction</text>
+<rect x="225" y="444" width="164.946" height="17" fill="#7892AD" rx="3"/>
+<text x="400.946" y="458" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.7684</text>
+<text x="818" y="458" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">81 / 96</text>
+<text x="966" y="458" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">34.0</text>
+<text x="32" y="497" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Input</text>
+<rect x="225" y="483" width="202.616" height="17" fill="#7892AD" rx="3"/>
+<text x="438.616" y="497" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.9439</text>
+<text x="818" y="497" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">75 / 96</text>
+<text x="966" y="497" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">48.3</text>
+<text x="32" y="536" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Fixed</text>
+<rect x="225" y="522" width="261.104" height="17" fill="#7892AD" rx="3"/>
+<text x="497.104" y="536" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">1.2163</text>
+<text x="818" y="536" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">70 / 96</text>
+<text x="966" y="536" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">48.2</text>
+<text x="32" y="575" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">DPLL</text>
+<rect x="225" y="561" width="385" height="17" fill="#7892AD" rx="3"/>
+<text x="621" y="575" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">1.7935</text>
+<text x="818" y="575" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">54 / 96</text>
+<text x="966" y="575" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">24.5</text>
+<text x="32" y="619" font-size="13" fill="#526479" text-anchor="start" font-weight="400">PAR-2 charges twice the limit for an unsolved trial. Peak memory includes timeouts.</text>
+</g>
+</svg>

@@ -5,6 +5,8 @@ from 12 configurations on 32 formulas, three rounds each at a two-second
 wall limit. This is the exploratory set. It includes related encodings and
 does not represent an independent sample of SAT workloads.
 
+![Twelve development configurations](../results/development/scores.svg)
+
 ## What changed the outcome?
 
 Adaptive branching recorded the lowest mean PAR-2, 0.4391 seconds. Blind

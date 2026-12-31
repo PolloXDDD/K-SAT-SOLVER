@@ -1,0 +1,258 @@
+[
+  {
+    "instance": "php-8-7",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 56,
+    "clauses": 372,
+    "sha256": "63769a8e212800c76d046af36b2b6bd04a8ce32760692b594a78cade4054ff51"
+  },
+  {
+    "instance": "php-8-7-renamed",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 56,
+    "clauses": 372,
+    "sha256": "e0310c73c65d8a1eb349d46522fbad9ab8bed47747b73eac32cb174fe27ceb0c"
+  },
+  {
+    "instance": "php-9-8",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 72,
+    "clauses": 549,
+    "sha256": "0f3f045f85edcacc00e39a0b146a7b2d8b1b8aacb95d660204ee60e56215630e"
+  },
+  {
+    "instance": "php-9-8-renamed",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 72,
+    "clauses": 549,
+    "sha256": "98c437335464f31ea9f11cc2cf765fd0be60624ec4e1d6db43dde2d3c8bb7582"
+  },
+  {
+    "instance": "php-10-9",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 90,
+    "clauses": 775,
+    "sha256": "32d34ebfea3dd66f652268e7e1701097368a555db64c281d200b5c0ddd089599"
+  },
+  {
+    "instance": "php-10-9-renamed",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 90,
+    "clauses": 775,
+    "sha256": "ff07fdc9d5170a1bff0eb14942c6caf829c1fd03a58273a696521e181e0de72e"
+  },
+  {
+    "instance": "php-9-8-shuffled",
+    "family": "php",
+    "expected": "UNSAT",
+    "variables": 72,
+    "clauses": 549,
+    "sha256": "f90653c59d340c3f72fc5be3237a71fa6c86496402f03ccd14dd5bb6deac1efa"
+  },
+  {
+    "instance": "queens-32",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 1024,
+    "clauses": 52608,
+    "sha256": "fadc2f718568d9224104199576ccb25641404c1fae30f44a4a6ef825838560f2"
+  },
+  {
+    "instance": "queens-64",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 4096,
+    "clauses": 428800,
+    "sha256": "3c6c121bb4bce4565bad8da0d83fa5a5cd22229ea06c8f8a932a3b89083f8352"
+  },
+  {
+    "instance": "toroidal-8",
+    "family": "queens",
+    "expected": "UNSAT",
+    "variables": 64,
+    "clauses": 904,
+    "sha256": "b0c096116220754a86c8e7a3192a163f77bcd793552a859bc4348cfb0cc0654a"
+  },
+  {
+    "instance": "toroidal-9",
+    "family": "queens",
+    "expected": "UNSAT",
+    "variables": 81,
+    "clauses": 1305,
+    "sha256": "deeadb0813279ed9e33414daebb74fdb4ee2a9bb0afabce2c7cce479e9a916ce"
+  },
+  {
+    "instance": "mycielski-5-4",
+    "family": "mycielski",
+    "expected": "UNSAT",
+    "variables": 92,
+    "clauses": 445,
+    "sha256": "39612a0c2c6a06269bee41b44bcea906f1655367215014aa5eff87cb49df15ce"
+  },
+  {
+    "instance": "mycielski-5-5",
+    "family": "mycielski",
+    "expected": "SAT",
+    "variables": 115,
+    "clauses": 608,
+    "sha256": "c31b8eeeef8143a27e6da9160a7edccb81b6c54f97c0954831b7db30ec1b75f5"
+  },
+  {
+    "instance": "mycielski-6-4",
+    "family": "mycielski",
+    "expected": "UNSAT",
+    "variables": 188,
+    "clauses": 1273,
+    "sha256": "3e3e3ecad2ddededf06454afe4bd5b0df2f4c6f96cfee3123fa9d553c0aee953"
+  },
+  {
+    "instance": "ramsey-3-4-8",
+    "family": "ramsey",
+    "expected": "SAT",
+    "variables": 28,
+    "clauses": 126,
+    "sha256": "96444644be27111cf6bd8d140760a73b0b083270830f9bce6171e337100fb596"
+  },
+  {
+    "instance": "ramsey-3-4-9",
+    "family": "ramsey",
+    "expected": "UNSAT",
+    "variables": 36,
+    "clauses": 210,
+    "sha256": "211cfdb838c97a8c98533a7d6d3a8710c99010ab330b725076ef43c91b8fa729"
+  },
+  {
+    "instance": "ramsey-3-5-13",
+    "family": "ramsey",
+    "expected": "SAT",
+    "variables": 78,
+    "clauses": 1573,
+    "sha256": "f0cd0f75faee2f52f884dec298d1620e8487ef7a5799bc9b4bd6d16e366d1d12"
+  },
+  {
+    "instance": "schur-3-13",
+    "family": "additive",
+    "expected": "SAT",
+    "variables": 39,
+    "clauses": 178,
+    "sha256": "9510843b153ca0609480093ab5029e9ccce82214a6b63f054723564ef3d294bb"
+  },
+  {
+    "instance": "schur-3-14",
+    "family": "additive",
+    "expected": "UNSAT",
+    "variables": 42,
+    "clauses": 203,
+    "sha256": "afbbedecbc19bb50aa850806b525308f21f27375aa2081b581d8d2f428733a1c"
+  },
+  {
+    "instance": "schur-4-38",
+    "family": "additive",
+    "expected": "SAT",
+    "variables": 152,
+    "clauses": 1710,
+    "sha256": "775158197453112f3650a467ed89afd3b7d0aa432cd8103b6daa0ca4eb5371e5"
+  },
+  {
+    "instance": "schur-4-41",
+    "family": "additive",
+    "expected": "SAT",
+    "variables": 164,
+    "clauses": 1967,
+    "sha256": "b997173f93d95178a1474ce13183b307549e979492265de939f724f509281fe4"
+  },
+  {
+    "instance": "vdw-4-34",
+    "family": "additive",
+    "expected": "SAT",
+    "variables": 34,
+    "clauses": 352,
+    "sha256": "b887d70fbb580c486b961d06bed7e5f78b3da8e3fb5e9bfe567e512fbaeb4be8"
+  },
+  {
+    "instance": "vdw-4-35",
+    "family": "additive",
+    "expected": "UNSAT",
+    "variables": 35,
+    "clauses": 374,
+    "sha256": "b0b2131633e92846e696026e6007ea0120df53026a898290f0a1de7e30ed6aaf"
+  },
+  {
+    "instance": "vdw-5-135",
+    "family": "additive",
+    "expected": "SAT",
+    "variables": 135,
+    "clauses": 4422,
+    "sha256": "57e09c99c14ea639e7af32cadc086c8c8d26f373e62159fde439a67f206503a8"
+  },
+  {
+    "instance": "random-160-2024",
+    "family": "random",
+    "expected": null,
+    "variables": 160,
+    "clauses": 682,
+    "sha256": "ee0529489565339db3e2af588b046f34d451c38611fd9c1432c4249a35826184"
+  },
+  {
+    "instance": "random-160-2025",
+    "family": "random",
+    "expected": null,
+    "variables": 160,
+    "clauses": 682,
+    "sha256": "d25871552dd5e6877c6260167b5ac87dd65cb7bb433f2acd4b3dd64f282ffef2"
+  },
+  {
+    "instance": "random-200-2024",
+    "family": "random",
+    "expected": null,
+    "variables": 200,
+    "clauses": 852,
+    "sha256": "72535ebcb696f9f6124933b12ce35cee18375f4099396614d5b6905f5e326ab3"
+  },
+  {
+    "instance": "random-200-2025",
+    "family": "random",
+    "expected": null,
+    "variables": 200,
+    "clauses": 852,
+    "sha256": "954eda41b9f3bcfd9afd3b824a5fd123d9bf9ce5eea4de0744fca8114d4567af"
+  },
+  {
+    "instance": "random-220-2024",
+    "family": "random",
+    "expected": null,
+    "variables": 220,
+    "clauses": 937,
+    "sha256": "a75877d00f4e86d8a4e88f51705e6c1e670f971e91af6ce7691fdc4717cdd44b"
+  },
+  {
+    "instance": "random-220-2025",
+    "family": "random",
+    "expected": null,
+    "variables": 220,
+    "clauses": 937,
+    "sha256": "68157544e19ec5473ecb0014d9d919a7fd4b082991a82a51918ec9645cd48b2f"
+  },
+  {
+    "instance": "random-250-2024",
+    "family": "random",
+    "expected": null,
+    "variables": 250,
+    "clauses": 1065,
+    "sha256": "d5aa3b81cf3e7c82f7e0f70b01fb823ae434695a4aa8c27363a1c4f880ea39cf"
+  },
+  {
+    "instance": "random-250-2025",
+    "family": "random",
+    "expected": null,
+    "variables": 250,
+    "clauses": 1065,
+    "sha256": "b5a95377ec32e6fb0e6ce3f791f50990792badcb21ede35a9c96135255de5254"
+  }
+]

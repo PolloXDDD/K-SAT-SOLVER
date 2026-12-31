@@ -1,0 +1,43 @@
+{
+  "suite": "storage",
+  "repeats": 5,
+  "seed": 2024,
+  "wall_ms": 5000,
+  "address_space_mib": 1024,
+  "cpu": 0,
+  "solvers": {
+    "vsids": [
+      "build/ksat",
+      "--branch=vsids"
+    ],
+    "vector": [
+      "build/vector/ksat",
+      "--branch=vsids"
+    ]
+  },
+  "stats": true,
+  "binaries": {
+    "build/ksat": "c3ee96a26f4674de58279b4e2d8bba8924b2a61c5a63f2f1ed57f68e0bf01dfa",
+    "build/measure": "1ade99936e329d5ef6113059e26cc4b1084a16d8ede90483228c774ce259ad95",
+    "build/vector/ksat": "2d89f8673bb3b1d3af1ebffeb700c8856f8eedd43a7b73904068dcd8d89f2643"
+  },
+  "manifest_sha256": "bafe1dcab5f1951a18d8d6d7b441f3790de2d76ada85f9787688e0ae262ffc6d",
+  "started_utc": "2026-12-31T03:50:46+00:00",
+  "git_commit": "f2ee04e7b002e42bdd440b87e86fa695be85ea1f",
+  "dirty": false,
+  "system": "Linux",
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.14",
+  "cgroup_cpu_max": "200000 100000",
+  "cgroup_memory_max": "8589934592",
+  "cxx": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "reference_lock": [
+    "cadical arminbiere/cadical e71bd58937e6513f71bd8c93d91578785c592721 rel-1.9.4",
+    "minisat niklasso/minisat eb01ad68b75bb3b34ff8657c37ad6a31faae0fc3 releases/2.2.0",
+    "kissat arminbiere/kissat 1e56df6c9bd2e43b8d313df462fb792b0a5eb891 sc2024",
+    "drat-trim marijnheule/drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985 2024-11-25"
+  ]
+}

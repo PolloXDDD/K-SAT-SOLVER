@@ -1,0 +1,3 @@
+family,solver,instances,trials,solved,sat,unsat,timeout,unknown,solved_every_round,solved_at_least_once,par2_mean_s,par2_sum_s,par2_best_round_s,par2_worst_round_s,median_solved_s,cpu_total_s,median_peak_mib,max_peak_mib
+queens,vector,6,30,30,30,0,0,0,6,6,0.196738765,1.180432589,0.929485788,1.483238658,0.127902232,5.849423,29.875,133.375
+queens,vsids,6,30,30,30,0,0,0,6,6,0.138305393,0.829832359,0.681608857,0.930413059,0.100945183,4.121562,14.365234375,64.21484375

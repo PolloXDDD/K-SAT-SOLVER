@@ -1,0 +1,21 @@
+{
+  "mode": "case",
+  "producer_ms": 120000,
+  "checker_ms": 600000,
+  "address_space_mib": 3072,
+  "cpu": 0,
+  "binaries": {
+    ".deps/bin/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    ".deps/bin/lrat-check": "d7cd7749065f01c1acba7d29290a038eca6e4a194acf50e14c05fbbb24f74a67",
+    "build/measure": "1ade99936e329d5ef6113059e26cc4b1084a16d8ede90483228c774ce259ad95"
+  },
+  "digests": {
+    "metadata.json": "e110f0c2b645c2263af68046f2237fef65a4d3de02dff167582318a070310216",
+    "inputs/manifest.json": "bafe1dcab5f1951a18d8d6d7b441f3790de2d76ada85f9787688e0ae262ffc6d",
+    "runs.csv": "1e48eb765d47ce379f759c11bd56a36a7df09afadcc0640304640f856ebe7ec3",
+    "models.json.gz": "5a1796afcaf77309dad0e641d57538d3ee8e3b36e9b88e92d5688f7861aebaf8",
+    "proofs.csv": "2a5a9d4916ae8bbde6310498f66028b37e1587c5b9633c3ad0d0159bf1e69ba9"
+  },
+  "proof_count": 0,
+  "distinct_models": 6
+}

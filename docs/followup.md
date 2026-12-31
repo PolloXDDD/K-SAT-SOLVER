@@ -55,3 +55,33 @@ The final evaluation will include **VSIDS, adaptive and auto** together with
 the three references. The 345 inputs, order seed, resource limits and scoring
 rules stay as specified in [the original protocol](protocol.md). All three
 project policies will be reported even if the selector underperforms.
+
+## Measurements
+
+The [follow-up run](../results/followup/README.md) contained 384 trials. Every
+SAT model was checked. All 17 distinct UNSAT inputs have a verified proof.
+The selector chose adaptive on 14 formulas and ranked on 18. All **93**
+completed auto trials produced exactly the same model identifier, status
+and search counters as the selected component. The one input missed by
+every policy was `random-250-2024`.
+
+![Comparison of four branching policies](../results/followup/scores.svg)
+
+Auto resolved the EVSIDS timeouts on the two related ten-pigeon cases and
+retained a solution on `random-220-2025`, where adaptive timed out. Its
+mean PAR-2 fell to 0.2555 seconds from 0.4963 seconds for the VSIDS baseline
+in this matched experiment. The gate was chosen using these families, so
+this 48.5% decrease is a development observation.
+
+The [storage experiment](../results/storage/README.md) yielded identical
+answers, models and counters in all 30 matched pairs. On the largest input,
+100 queens, median peak RSS fell from 133.38 to 64.21 MiB (51.9%) and
+median wall time fell from 535.35 to 359.77 ms (32.8%). The gain includes
+parsing and destruction of the input. These instances have many short
+clauses. The savings need not transfer to inputs with fewer, longer clauses.
+
+![Peak memory on six queens instances](../results/storage/storage.svg)
+
+Both layouts remain available. Packed input is used by default in the final
+comparison. To regenerate any figure use `python3 bench/figures.py` followed
+by its bundle directory.

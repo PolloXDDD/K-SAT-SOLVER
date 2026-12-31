@@ -1,0 +1,50 @@
+[
+  {
+    "instance": "queens-20",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 400,
+    "clauses": 12560,
+    "sha256": "7b072ac958cd174fc8c43036a188c1ac74d68f1303fd9b0568696f27c2130b38"
+  },
+  {
+    "instance": "queens-36",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 1296,
+    "clauses": 75216,
+    "sha256": "9c11177d2ead592877b13131971a03cce84a839697105c4557af830c58cca0c9"
+  },
+  {
+    "instance": "queens-52",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 2704,
+    "clauses": 229008,
+    "sha256": "1554553e4ba40427969dfa726bdc9b757229dcdda74fa228427cd2210abd15e9"
+  },
+  {
+    "instance": "queens-68",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 4624,
+    "clauses": 514896,
+    "sha256": "e21351fd7ff74dcf2c3b9a17fcde14ea53cb4bcb842a14651065a4380bc1dcbe"
+  },
+  {
+    "instance": "queens-84",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 7056,
+    "clauses": 973840,
+    "sha256": "b5181f3ff066d1ce08b763aa994877ae83fb70c23d0280271c8da1bce9b44527"
+  },
+  {
+    "instance": "queens-100",
+    "family": "queens",
+    "expected": "SAT",
+    "variables": 10000,
+    "clauses": 1646800,
+    "sha256": "6af999e6047186eb5be3bc31feb30a05988bd0d4aeabbb2ecf95c837c0445736"
+  }
+]

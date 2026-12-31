@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 323" width="1000" height="323" role="img" aria-labelledby="title desc">
+<title id="title">Development comparison</title><desc id="desc">32 inputs   /   3 rounds   /   2 s per run   /   Lower PAR-2 is better</desc>
+<rect width="100%" height="100%" fill="#FFFFFF" rx="12"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#182B43">
+<text x="32" y="42" font-size="25" fill="#182B43" text-anchor="start" font-weight="700">Development comparison</text>
+<text x="32" y="71" font-size="15" fill="#526479" text-anchor="start" font-weight="400">32 inputs   /   3 rounds   /   2 s per run   /   Lower PAR-2 is better</text>
+<text x="32" y="108" font-size="14" fill="#526479" text-anchor="start" font-weight="700">Solver or policy</text>
+<text x="225" y="108" font-size="14" fill="#526479" text-anchor="start" font-weight="700">Mean PAR-2 (s)</text>
+<text x="818" y="108" font-size="14" fill="#526479" text-anchor="end" font-weight="700">Solved trials</text>
+<text x="966" y="108" font-size="14" fill="#526479" text-anchor="end" font-weight="700">Max RSS (MiB)</text>
+<path d="M32,120 L968,120" fill="none" stroke="#DCE4ED" stroke-width="1"/>
+<text x="32" y="146" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">K · Auto</text>
+<rect x="225" y="132" width="186.808" height="17" fill="#087F75" rx="3"/>
+<text x="422.808" y="146" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.2555</text>
+<text x="818" y="146" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">93 / 96</text>
+<text x="966" y="146" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">17.6</text>
+<text x="32" y="185" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">K · Adaptive</text>
+<rect x="225" y="171" width="328.217" height="17" fill="#0875C6" rx="3"/>
+<text x="564.217" y="185" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.4489</text>
+<text x="818" y="185" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">90 / 96</text>
+<text x="966" y="185" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">17.6</text>
+<text x="32" y="224" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">K · VSIDS</text>
+<rect x="225" y="210" width="362.807" height="17" fill="#5E4BAD" rx="3"/>
+<text x="598.807" y="224" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.4963</text>
+<text x="818" y="224" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="224" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">16.0</text>
+<text x="32" y="263" font-size="15" fill="#182B43" text-anchor="start" font-weight="600">Ranked</text>
+<rect x="225" y="249" width="385" height="17" fill="#7892AD" rx="3"/>
+<text x="621" y="263" font-size="14" fill="#182B43" text-anchor="start" font-weight="600">0.5266</text>
+<text x="818" y="263" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">87 / 96</text>
+<text x="966" y="263" font-size="15" fill="#182B43" text-anchor="end" font-weight="400">16.0</text>
+<text x="32" y="307" font-size="13" fill="#526479" text-anchor="start" font-weight="400">PAR-2 charges twice the limit for an unsolved trial. Peak memory includes timeouts.</text>
+</g>
+</svg>

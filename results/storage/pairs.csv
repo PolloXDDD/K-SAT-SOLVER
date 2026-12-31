@@ -1,0 +1,2 @@
+scope,baseline,candidate,both,only_baseline,only_candidate,neither,floor_s,above_floor,geomean_baseline_over_candidate
+all,vsids,vector,6,0,0,0,0.02,4,0.735005781

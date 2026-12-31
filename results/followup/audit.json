@@ -1,0 +1,22 @@
+{
+  "mode": "case",
+  "producer_ms": 120000,
+  "checker_ms": 600000,
+  "address_space_mib": 3072,
+  "cpu": 0,
+  "binaries": {
+    ".deps/bin/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    ".deps/bin/lrat-check": "d7cd7749065f01c1acba7d29290a038eca6e4a194acf50e14c05fbbb24f74a67",
+    "build/ksat": "c3ee96a26f4674de58279b4e2d8bba8924b2a61c5a63f2f1ed57f68e0bf01dfa",
+    "build/measure": "1ade99936e329d5ef6113059e26cc4b1084a16d8ede90483228c774ce259ad95"
+  },
+  "digests": {
+    "metadata.json": "934192e38ce0d4f78e8e4b89781ea5c710c1ac2ceebcfa15bbe2b1ea51072cf9",
+    "inputs/manifest.json": "0786e3278aeece21ddb1dba139ecddbcbf8681e49ecec54394f3b770f45990e9",
+    "runs.csv": "cef0920f0b0d436989f4e06f935857c89fce697281572986bb0da87e0591013f",
+    "models.json.gz": "d492cd7c9c06040cb1e4fa8ccb95c3abd93aee10af5b5669eddc5dd7107c2b4a",
+    "proofs.csv": "b0aa8f0dfd7b7b27db9bcd7135eb693f04ac72f2d85a83dc66bc4339d982fc70"
+  },
+  "proof_count": 17,
+  "distinct_models": 27
+}
