@@ -1,0 +1,87 @@
+{
+  "suite": "dev",
+  "repeats": 3,
+  "seed": 2024,
+  "wall_ms": 2000,
+  "address_space_mib": 1024,
+  "cpu": 0,
+  "solvers": {
+    "vsids": [
+      "build/ksat",
+      "--branch=vsids"
+    ],
+    "fixed": [
+      "build/ksat",
+      "--branch=fixed"
+    ],
+    "ranked": [
+      "build/ksat",
+      "--branch=ranked"
+    ],
+    "input": [
+      "build/ksat",
+      "--branch=input"
+    ],
+    "alternate": [
+      "build/ksat",
+      "--branch=alternate"
+    ],
+    "adaptive": [
+      "build/ksat",
+      "--branch=adaptive"
+    ],
+    "glue": [
+      "build/ksat",
+      "--branch=vsids",
+      "--restart=glue"
+    ],
+    "no-restart": [
+      "build/ksat",
+      "--branch=vsids",
+      "--restart=none"
+    ],
+    "negative": [
+      "build/ksat",
+      "--branch=vsids",
+      "--phase=negative"
+    ],
+    "no-minimize": [
+      "build/ksat",
+      "--branch=vsids",
+      "--no-minimize"
+    ],
+    "no-reduce": [
+      "build/ksat",
+      "--branch=vsids",
+      "--reduce=0"
+    ],
+    "dpll": [
+      "build/ksat",
+      "--engine=dpll"
+    ]
+  },
+  "stats": true,
+  "binaries": {
+    "build/ksat": "17e38d1f67a228765accf941d51a0a0212c4b817257b76d27113e4f4cee6878e",
+    "build/measure": "1ade99936e329d5ef6113059e26cc4b1084a16d8ede90483228c774ce259ad95"
+  },
+  "manifest_sha256": "0786e3278aeece21ddb1dba139ecddbcbf8681e49ecec54394f3b770f45990e9",
+  "started_utc": "2026-12-31T03:38:06+00:00",
+  "git_commit": "ff0cd1292e50e497dbcd38484246755229de23f5",
+  "dirty": false,
+  "system": "Linux",
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.14",
+  "cgroup_cpu_max": "200000 100000",
+  "cgroup_memory_max": "8589934592",
+  "cxx": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "reference_lock": [
+    "cadical arminbiere/cadical e71bd58937e6513f71bd8c93d91578785c592721 rel-1.9.4",
+    "minisat niklasso/minisat eb01ad68b75bb3b34ff8657c37ad6a31faae0fc3 releases/2.2.0",
+    "kissat arminbiere/kissat 1e56df6c9bd2e43b8d313df462fb792b0a5eb891 sc2024",
+    "drat-trim marijnheule/drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985 2024-11-25"
+  ]
+}
