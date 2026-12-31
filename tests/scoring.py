@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from audit import plan
+from diagnostics import metrics
 from records import load_run
 from report import pair, summarize
 
@@ -18,6 +19,13 @@ def row(name, solver, repeat, status, seconds):
 def main():
     sample = [row("a", "vsids", 1, "SAT", 1), row("b", "vsids", 1, "TIMEOUT", 5.1),
               row("a", "vsids", 2, "SAT", 3), row("b", "vsids", 2, "UNSAT", 2)]
+    for i, record in enumerate(sample):
+        record.update(order=i, family=record["instance"])
+    complete = metrics(sample, 5)
+    assert (complete["stable_solved"], complete["mixed"], complete["always_unsolved"]) == (1, 1, 0)
+    assert complete["par2_mean_s"] == complete["family_mean_par2_s"] == 4
+    rescored = metrics(sample, 1)
+    assert rescored["solved"] == 1 and rescored["par2_mean_s"] == 1.75
     totals = summarize(sample, 5)
     assert totals["par2_sum_s"] == 8 and totals["par2_mean_s"] == 4
     assert totals["solved_every_round"] == 1 and totals["solved_at_least_once"] == 2

@@ -191,3 +191,26 @@ To test the optional interface, install Python Playwright and Chromium and
 run `PYTHONPATH=bench python3 tests/viewer.py results/development`. This
 checks the desktop and mobile layouts, CSV agreement, filters, detail view
 and downloads. Neither dependency is needed to build or use the report.
+
+## Secondary sensitivity analysis
+
+`python3 bench/diagnostics.py results/development` produces
+`sensitivity.csv` from a validated bundle. The same command accepts the other
+experiment directories. The primary metric remains mean PAR-2 at the measured
+budget. These additional views help interpret it.
+
+* Recompute the score for shorter budgets from recorded completion times.
+  Runs without an accepted result remain unsolved at all shorter budgets.
+* Split SAT and UNSAT using the known labels and verified discoveries.
+  Unlabeled timeouts appear only in the overall score.
+* Report minimum and maximum round solve counts. Count inputs decided every
+  time, never, or only in some repetitions. A mixed input has both a
+  completion and a timeout or UNKNOWN. Contradictory answers fail the audit.
+* Compute each family's mean PAR-2 and take their unweighted mean. This
+  gives every represented family the same weight regardless of archive size.
+  The grouping follows the manifest. UF and UUF are separate families,
+  and Schur and van der Waerden form the additive family.
+
+These are descriptive views of the measured cases. Neither three repetitions
+nor related permutations of one formula are independent samples of an
+unknown population of SAT problems.

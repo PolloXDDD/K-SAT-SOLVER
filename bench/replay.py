@@ -7,8 +7,9 @@ from pathlib import Path
 
 from audit import plan, verify_one
 from config import CONFIG, project
+from diagnostics import sensitivity
 from records import load_run, validate_audit, validate_witnesses
-from report import write_reports
+from report import write_csv, write_reports
 from suite import generate
 
 
@@ -33,6 +34,8 @@ def replay(args):
         models = validate_witnesses(bundle, inputs, manifest, rows)
         print(f"PASS: {len(manifest)} inputs, {len(rows)} trials and {len(models)} distinct models")
         write_reports(work, meta, rows, proofs)
+        if (bundle / "sensitivity.csv").exists():
+            write_csv(work / "sensitivity.csv", sensitivity(meta, manifest, rows))
         for table in work.glob("*.csv"):
             if table.read_bytes() != (bundle / table.name).read_bytes():
                 raise ValueError(f"recomputed table mismatch: {table.name}")

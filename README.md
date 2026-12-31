@@ -43,6 +43,8 @@ network connection. It fetches the four [pinned upstream checkouts](bench/refere
 into the ignored `.deps` directory and builds CaDiCaL 1.9.4, MiniSAT 2.2.0
 (simplifying driver), Kissat sc2024, DRAT-trim and lrat-check. For an offline
 solver build and tests, only the tools in the first section are needed.
+The [comparison notes](docs/references.md) describe the front ends, search
+policies and settings of the reference implementations.
 
 ```sh
 make refs
