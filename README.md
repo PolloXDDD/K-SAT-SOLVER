@@ -1,8 +1,10 @@
 # K-SAT-SOLVER
 
 An experimental sequential Boolean satisfiability solver for DIMACS CNF. A formula
-may mix clause widths. This first milestone is a complete, deliberately simple
-DPLL baseline for later comparisons with clause learning.
+may mix clause widths. The default engine uses conflict-driven clause learning
+(CDCL). A small chronological DPLL engine serves as a control. Both are
+implemented here in C++17. Read the [architecture](docs/architecture.md) or
+[the initial pilot](docs/prototype.md).
 
 ## Try it
 
@@ -12,7 +14,8 @@ with only its standard library.
 ```sh
 make -j2
 build/ksat --stats examples/sat.cnf
-build/ksat examples/unsat.cnf
+build/ksat --branch=fixed examples/unsat.cnf
+build/ksat --engine=dpll examples/sat.cnf
 printf 'p cnf 1 1\n-1 0\n' | build/ksat
 make test
 make sanitize
@@ -33,12 +36,32 @@ collapsed and tautologies discarded after counting. Empty clauses are retained.
 The implementation allows up to 10,000,000 variables and signed 32-bit clause
 counts, subject to available memory. Supply uncompressed text.
 
-## Plan
+## Verify an UNSAT answer
 
-1. Keep this DPLL implementation as an independent control.
-2. Implement watched propagation, first-UIP learning, backjumping, branching
-   and restart policies, with independently checkable UNSAT certificates.
-3. Benchmark against pinned builds of CaDiCaL, MiniSAT and Kissat. Adapt the
-   [SAT Competition 2024 Main Track](https://satcompetition.github.io/2024/tracks.html#main)
-   conventions to local limits, reporting runtime, peak memory, PAR-2 and
-   correctness on reproducible combinatorial encodings.
+`make refs` uses Git, GCC, G++, GNU Make, zlib development headers and a
+network connection. It fetches the four [pinned upstream checkouts](bench/references.lock)
+into the ignored `.deps` directory and builds CaDiCaL 1.9.4, MiniSAT 2.2.0
+(simplifying driver), Kissat sc2024, DRAT-trim and lrat-check. For an offline
+solver build and tests, only the tools in the first section are needed.
+
+```sh
+make refs
+# Use new output files. The solver refuses to overwrite an existing proof.
+build/ksat --proof=proof.out examples/unsat.cnf
+.deps/bin/drat-trim examples/unsat.cnf proof.out -U -L build/proof.lrat
+.deps/bin/lrat-check examples/unsat.cnf build/proof.lrat
+```
+
+Only CDCL generates proofs. The checker validates each required addition by
+reverse unit propagation and can export a trace for the second checker.
+A file produced by a SAT, UNKNOWN or interrupted run is not a refutation.
+
+## Experiments
+
+Run `build/ksat --help` for the full set of controls. For example, compare
+`--restart=luby`, `--restart=glue` and `--restart=none` on the same input, or
+change just variable ordering with `--branch=fixed`. The
+[design notes](docs/architecture.md#experimental-controls) describe what each
+switch changes. The comparison with the three reference solvers will adapt
+[SAT Competition 2024](https://satcompetition.github.io/2024/tracks.html#main)
+to local resource limits.

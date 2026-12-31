@@ -1,0 +1,4 @@
+cadical arminbiere/cadical e71bd58937e6513f71bd8c93d91578785c592721 rel-1.9.4
+minisat niklasso/minisat eb01ad68b75bb3b34ff8657c37ad6a31faae0fc3 releases/2.2.0
+kissat arminbiere/kissat 1e56df6c9bd2e43b8d313df462fb792b0a5eb891 sc2024
+drat-trim marijnheule/drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985 2024-11-25

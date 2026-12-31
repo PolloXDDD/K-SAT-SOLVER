@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iosfwd>
+#include <string>
 #include <vector>
 
 namespace ksat {
@@ -28,9 +29,25 @@ struct Stats {
     std::uint64_t decisions = 0;
     std::uint64_t implications = 0;
     std::uint64_t conflicts = 0;
+    std::uint64_t propagations = 0;
+    std::uint64_t learned = 0;
+    std::uint64_t minimized = 0;
+    std::uint64_t restarts = 0;
+    std::uint64_t reductions = 0;
+    std::uint64_t deleted = 0;
 };
 
+enum class Restart { luby, glue, none };
+enum class Branching { vsids, fixed };
+enum class Phase { saved, negative, positive };
+
 struct Options {
+    Restart restart = Restart::luby;
+    Branching branching = Branching::vsids;
+    Phase phase = Phase::saved;
+    bool minimize = true;
+    std::string proof_path;
+    std::uint64_t reduce_interval = 2000;
     std::uint64_t conflict_limit = 0; // zero means unlimited
 };
 
@@ -40,6 +57,7 @@ struct Result {
     Stats stats;
 };
 
+Result cdcl(const Formula& formula, const Options& options);
 Result dpll(const Formula& formula, const Options& options);
 
 } // namespace ksat

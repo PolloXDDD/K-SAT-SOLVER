@@ -8,17 +8,77 @@
 
 namespace {
 
+constexpr const char* help = R"(Usage: ksat [options] [FILE|-]
+Read DIMACS CNF from FILE or standard input.
+  --engine=cdcl|dpll              Search engine (default cdcl)
+  --conflicts=N                   Conflict budget (0 means unlimited)
+  --stats                         Print counters as comment lines
+  --help                          Print this help
+
+CDCL options:
+  --proof=PATH                    Create a new textual DRAT proof file
+  --branch=vsids|fixed            Variable order (default vsids)
+  --phase=saved|negative|positive Decision polarity (default saved)
+  --restart=luby|glue|none        Restart schedule (default luby)
+  --reduce=N                      Reduce every N conflicts (default 2000, 0 disables)
+  --no-minimize                   Keep all literals from the first-UIP cut
+
+Exit: 10 SAT, 20 UNSAT, 0 UNKNOWN or help, 1 error.
+)";
+
 std::uint64_t limit(std::string_view text) {
     std::uint64_t n;
     const auto end = text.data() + text.size();
     const auto parsed = std::from_chars(text.data(), end, n);
     if (parsed.ec != std::errc{} || parsed.ptr != end)
-        throw std::runtime_error("expected a nonnegative conflict limit");
+        throw std::runtime_error("expected a nonnegative integer");
     return n;
 }
 
+struct Command {
+    ksat::Options options;
+    bool dpll = false, stats = false, usage = false;
+    const char* path = nullptr;
+};
+
+Command parse_command(int argc, char** argv) {
+    Command cmd;
+    auto& opt = cmd.options;
+    bool cdcl_option = false;
+    for (int i = 1; i < argc; ++i) {
+        const std::string_view arg(argv[i]);
+        const auto eq = arg.find('=');
+        const auto key = arg.substr(0, eq);
+        const auto param = arg.substr(eq == arg.npos ? arg.size() : eq + 1);
+        if (arg == "--help" || arg == "-h") cmd.usage = true;
+        else if (arg == "--stats") cmd.stats = true;
+        else if (arg == "--engine=dpll") cmd.dpll = true;
+        else if (arg == "--engine=cdcl") cmd.dpll = false;
+        else if (key == "--conflicts") opt.conflict_limit = limit(param);
+        else if (arg == "-" || arg.empty() || arg[0] != '-') {
+            if (cmd.path) throw std::runtime_error("expected at most one input file");
+            cmd.path = argv[i];
+        } else {
+            cdcl_option = true;
+            if (key == "--proof" && !param.empty()) opt.proof_path = param;
+            else if (key == "--reduce") opt.reduce_interval = limit(param);
+            else if (arg == "--branch=vsids") opt.branching = ksat::Branching::vsids;
+            else if (arg == "--branch=fixed") opt.branching = ksat::Branching::fixed;
+            else if (arg == "--phase=saved") opt.phase = ksat::Phase::saved;
+            else if (arg == "--phase=negative") opt.phase = ksat::Phase::negative;
+            else if (arg == "--phase=positive") opt.phase = ksat::Phase::positive;
+            else if (arg == "--restart=luby") opt.restart = ksat::Restart::luby;
+            else if (arg == "--restart=glue") opt.restart = ksat::Restart::glue;
+            else if (arg == "--restart=none") opt.restart = ksat::Restart::none;
+            else if (arg == "--no-minimize") opt.minimize = false;
+            else throw std::runtime_error("invalid option: " + std::string(arg));
+        }
+    }
+    if (cmd.dpll && cdcl_option) throw std::runtime_error("CDCL option supplied to DPLL");
+    return cmd;
+}
+
 void print_model(const ksat::Model& model) {
-    // At most 32 literals per line, well below the competition limit.
     std::cout << "v";
     for (int i = 1; i < static_cast<int>(model.size()); ++i) {
         if (i > 1 && (i - 1) % 32 == 0) std::cout << "\nv";
@@ -27,40 +87,33 @@ void print_model(const ksat::Model& model) {
     std::cout << " 0\n";
 }
 
+void print_stats(const ksat::Stats& stats, bool dpll) {
+    std::cout << "c decisions " << stats.decisions << "\nc implications " << stats.implications
+              << "\nc conflicts " << stats.conflicts << '\n';
+    if (!dpll)
+        std::cout << "c propagations " << stats.propagations << "\nc learned " << stats.learned
+                  << "\nc minimized " << stats.minimized << "\nc restarts " << stats.restarts
+                  << "\nc reductions " << stats.reductions << "\nc deleted " << stats.deleted << '\n';
+}
+
 } // namespace
 
 int main(int argc, char** argv) try {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    ksat::Options options;
-    bool stats = false;
-    const char* path = nullptr;
-    for (int i = 1; i < argc; ++i) {
-        std::string_view arg(argv[i]);
-        if (arg == "--help" || arg == "-h") {
-            std::cout << "Usage: ksat [--stats] [--conflicts=N] [FILE|-]\n"
-                         "Read DIMACS CNF. A conflict limit of 0 means unlimited.\n"
-                         "Exit: 10 SAT, 20 UNSAT, 0 UNKNOWN, 1 error.\n";
-            return 0;
-        }
-        if (arg == "--stats") stats = true;
-        else if (arg.substr(0, 12) == "--conflicts=") options.conflict_limit = limit(arg.substr(12));
-        else if (arg != "-" && !arg.empty() && arg[0] == '-')
-            throw std::runtime_error("unrecognized option: " + std::string(arg));
-        else if (path) throw std::runtime_error("expected at most one input file");
-        else path = argv[i];
+    const auto cmd = parse_command(argc, argv);
+    if (cmd.usage) {
+        std::cout << help;
+        return 0;
     }
     std::ifstream file;
-    if (path && std::string_view(path) != "-") {
-        file.open(path);
-        if (!file) throw std::runtime_error("cannot open " + std::string(path));
+    if (cmd.path && std::string_view(cmd.path) != "-") {
+        file.open(cmd.path);
+        if (!file) throw std::runtime_error("cannot open " + std::string(cmd.path));
     }
     const auto formula = ksat::parse(file.is_open() ? file : std::cin);
-    const auto result = ksat::dpll(formula, options);
-    if (stats) {
-        std::cout << "c decisions " << result.stats.decisions << "\nc implications "
-                  << result.stats.implications << "\nc conflicts " << result.stats.conflicts << '\n';
-    }
+    const auto result = cmd.dpll ? ksat::dpll(formula, cmd.options) : ksat::cdcl(formula, cmd.options);
+    if (cmd.stats) print_stats(result.stats, cmd.dpll);
     if (result.status == ksat::Status::sat) {
         if (!ksat::satisfies(formula, result.model))
             throw std::logic_error("internal error: invalid model");

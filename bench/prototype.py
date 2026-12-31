@@ -12,7 +12,7 @@ def sample(name, problem, status):
     durations = []
     for _ in range(5):
         start = time.perf_counter()
-        run = subprocess.run(["build/ksat", "--stats"], input=data, capture_output=True, timeout=30)
+        run = subprocess.run(["build/ksat", "--engine=dpll", "--stats"], input=data, capture_output=True, timeout=30)
         durations.append(1000 * (time.perf_counter() - start))
         if run.returncode != status:
             raise RuntimeError(f"unexpected answer on {name}: {run}")
