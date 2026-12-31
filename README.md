@@ -27,7 +27,7 @@ The exit status is **10** for SAT, **20** for UNSAT, **0** for UNKNOWN and
 Use `--conflicts=N` for a deterministic search budget (zero disables the
 limit). An omitted path or `-` reads standard input. The solver emits a
 complete model on SAT, checks it before printing, and uses `c` lines for
-optional counters. See [the prototype experiment](docs/prototype.md).
+optional counters. Run `build/ksat --help` for all options.
 
 The parser requires one `p cnf VARIABLES CLAUSES` header and an exact count of
 zero-terminated clauses. It accepts comments on their own lines, blank lines,
@@ -72,10 +72,17 @@ before a restart. The larger example exercises the selector.
 
 ## Experiments
 
-Run `build/ksat --help` for the full set of controls. For example, compare
-`--restart=luby`, `--restart=glue` and `--restart=none` on the same input, or
-change just variable ordering with `--branch=fixed`. The
-[design notes](docs/architecture.md#experimental-controls) describe what each
-switch changes. The comparison with the three reference solvers will adapt
-[SAT Competition 2024](https://satcompetition.github.io/2024/tracks.html#main)
-to local resource limits.
+The [development results](docs/development.md) include 1,152 runs and all
+[raw measurements](results/development/README.md). The
+[follow-up](docs/followup.md) evaluates `--branch=auto` and compares flat
+and nested input storage. The [benchmark protocol](docs/protocol.md)
+describes the [SAT Competition 2024](https://satcompetition.github.io/2024/)
+guidance, local limits, scoring and certificate checks. Read about the
+[combinatorial encodings](docs/encodings.md) and their known outcomes.
+
+```sh
+# Rebuild development inputs, check archived models and recompute the tables.
+python3 bench/replay.py results/development
+# With the reference tools installed, also regenerate all 17 proof traces.
+python3 bench/replay.py results/development --proofs all
+```

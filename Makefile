@@ -29,6 +29,7 @@ test: $(PROGRAM) $(BUILD)/search-test
 	PYTHONPATH=bench python3 tests/branching.py $(PROGRAM)
 	PYTHONPATH=bench python3 tests/bench.py
 	PYTHONPATH=bench python3 tests/scoring.py
+	PYTHONPATH=bench python3 tests/long_trails.py $(PROGRAM)
 
 sanitize:
 	$(MAKE) BUILD=build/sanitize CXXFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie" LDFLAGS=-no-pie test
@@ -46,3 +47,10 @@ $(BUILD)/measure: bench/measure.c
 .PHONY: test-measure
 test-measure: $(PROGRAM) $(BUILD)/measure
 	python3 tests/measure.py
+
+.PHONY: vector test-storage
+vector:
+	$(MAKE) BUILD=build/vector CPPFLAGS="$(CPPFLAGS) -DKSAT_VECTOR_INPUT" all
+
+test-storage: $(PROGRAM) vector
+	PYTHONPATH=bench python3 tests/storage.py

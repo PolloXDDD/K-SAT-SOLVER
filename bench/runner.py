@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 from checks import check_answers, check_model, digest, model_id, parse_output
-from config import CONFIG, COUNTERS, KSAT, MEASURE, PROFILES, command
+from config import CONFIG, COUNTERS, MEASURE, PROFILES, command, project
 from suite import SUITES, generate
 
 FIELDS = ("order", "repeat", "instance", "family", "solver", "status", "exit", "timeout",
@@ -95,7 +95,7 @@ def run_one(args, solver, case, cnf, directory):
             check_model(cnf, model)
             row["model_id"] = model_id(model)
             (directory / "models" / row["model_id"]).write_text(model)
-        if args.stats and CONFIG[solver][0] == KSAT:
+        if args.stats and project(solver):
             for line in text.splitlines():
                 if line.startswith("c "):
                     _, key, num = line.split()

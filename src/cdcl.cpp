@@ -70,7 +70,8 @@ class Search {
         assign(lit, because);
     }
 
-    Reason attach(const Clause& clause, int glue) {
+    template<class Range>
+    Reason attach(const Range& clause, int glue) {
         assert(clause.size() >= 2);
         int ref = -1;
         if (clause.size() > 2) {
@@ -78,11 +79,11 @@ class Search {
                 if (database.size() >= static_cast<std::size_t>(std::numeric_limits<int>::max()))
                     throw std::length_error("clause database exhausted");
                 ref = static_cast<int>(database.size());
-                database.push_back({clause, glue, stats.conflicts});
+                database.push_back({Clause(clause.begin(), clause.end()), glue, stats.conflicts});
             } else {
                 ref = reusable.back();
                 reusable.pop_back();
-                database[ref] = {clause, glue, stats.conflicts};
+                database[ref] = {Clause(clause.begin(), clause.end()), glue, stats.conflicts};
             }
         }
         const int a = clause[0], b = clause[1];
@@ -350,7 +351,19 @@ Status Search::solve() {
 } // namespace
 
 Result cdcl(const Formula& formula, const Options& options) {
-    return Search(formula.variables, options).run(formula);
+    if (options.branching != Branching::automatic)
+        return Search(formula.variables, options).run(formula);
+
+    // A deterministic instance feature gates the adaptive policy. This
+    // test is independent of numeric variable IDs and any instance label.
+    std::size_t binary = 0, other = 0;
+    for (const auto& clause : formula.clauses) {
+        if (clause.size() == 2) ++binary;
+        else ++other;
+    }
+    Options selected = options;
+    selected.branching = binary > other ? Branching::adaptive : Branching::ranked;
+    return Search(formula.variables, selected).run(formula);
 }
 
 } // namespace ksat

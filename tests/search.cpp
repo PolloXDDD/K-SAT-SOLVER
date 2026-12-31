@@ -45,7 +45,7 @@ ksat::Formula generate(std::mt19937& rng, int round) {
             used |= 1u << v;
             clause.push_back((rng() & 1) ? v : -v);
         }
-        f.clauses.push_back(std::move(clause));
+        f.clauses.append(clause);
     }
     return f;
 }
@@ -92,9 +92,9 @@ int main() {
         ksat::Options opt;
         opt.reduce_interval = i % 4;
         opt.minimize = (i / 4) % 2;
-        opt.branching = static_cast<ksat::Branching>((i / 8) % 6);
-        opt.phase = static_cast<ksat::Phase>((i / 48) % 3);
-        opt.restart = static_cast<ksat::Restart>((i / 144) % 3);
+        opt.branching = static_cast<ksat::Branching>((i / 8) % 7);
+        opt.phase = static_cast<ksat::Phase>((i / 56) % 3);
+        opt.restart = static_cast<ksat::Restart>((i / 168) % 3);
         const auto result = ksat::cdcl(f, opt);
         const auto baseline = ksat::dpll(f, {});
         for (const auto* answer : {&result, &baseline}) {

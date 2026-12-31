@@ -14,6 +14,12 @@ original clause count is checked before returning. Variable IDs start at one.
 The literal `-v` means the negation of variable `v`. An assignment holds -1,
 0 or 1 for false, unset or true.
 
+[Input storage](../src/input.hpp) packs each normalized clause as a length
+followed by signed integers in a contiguous vector. The parser clears and
+reuses its temporary clause. A read-only view is valid during iteration
+after parsing. The development control built by `make vector` instead keeps
+one vector per input clause. Both feed the same search and model checker.
+
 The [DPLL baseline](prototype.md) scans whole clauses and remembers untried
 branches. [CDCL](../src/cdcl.cpp) uses a trail, an implication reason and a
 decision level for each assignment. A vector of trail offsets delimits decision
@@ -77,7 +83,9 @@ conflict budget without a conclusion yields UNKNOWN.
 
 The [branching experiment](branching.md) adds `input`, `ranked`, `alternate` and
 `adaptive`. It evaluates encounter-order tie-breaking and a restart-time choice
-between EVSIDS and the order in which variables first occur.
+between EVSIDS and the order in which variables first occur. The optional
+[`auto` selector](followup.md) runs adaptive if a strict majority of normalized
+clauses are binary and ranked EVSIDS otherwise.
 
 Restart checks run at propagation fixed points with a nonempty decision stack.
 A restart clears decisions and retains root facts, learned clauses, scores

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "input.hpp"
+
 #include <cstdint>
 #include <cstdlib>
 #include <iosfwd>
@@ -8,12 +10,11 @@
 
 namespace ksat {
 
-using Clause = std::vector<int>;
 using Model = std::vector<std::int8_t>; // 1-based: negative, unassigned, positive
 
 struct Formula {
     int variables = 0;
-    std::vector<Clause> clauses;
+    InputClauses clauses;
 };
 
 inline int value(const Model& model, int lit) {
@@ -41,7 +42,7 @@ struct Stats {
 };
 
 enum class Restart { luby, glue, none };
-enum class Branching { vsids, fixed, input, alternate, adaptive, ranked };
+enum class Branching { vsids, fixed, input, alternate, adaptive, ranked, automatic };
 enum class Phase { saved, negative, positive };
 
 struct Options {

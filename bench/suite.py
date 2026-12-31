@@ -10,7 +10,7 @@ from pathlib import Path
 import satlib
 from problems import mycielski, pigeonhole, progression, queens, ramsey, random_three, renumber, schur
 
-SUITES = ("smoke", "dev", "structured", "satlib", "final")
+SUITES = ("smoke", "dev", "storage", "structured", "satlib", "final")
 
 
 def status(satisfiable):
@@ -93,6 +93,8 @@ def all_cases(suite):
         yield from smoke()
     if suite == "dev":
         yield from development()
+    if suite == "storage":
+        yield from boards((20, 36, 52, 68, 84, 100), ())
     if suite in ("structured", "final"):
         yield from structured()
     if suite in ("satlib", "final"):

@@ -3,6 +3,10 @@
 This plan fixes the development and evaluation sets before measuring their
 solver runtimes. Experiments are local. No entry to a competition is implied.
 
+[The follow-up plan](followup.md) records the additional `auto` candidate
+chosen on development data, plus a six-input storage experiment. The original
+development configuration and 345 held-out inputs are unchanged.
+
 ## Questions
 
 1. Does encounter-order tie-breaking remove sensitivity to bijective variable
@@ -105,7 +109,7 @@ make refs
 make test test-measure
 python3 bench/runner.py smoke runs/check --profile all --repeats 1 --ms 1000 --stats
 python3 bench/runner.py dev runs/development --profile development --ms 2000 --stats
-python3 bench/runner.py final runs/evaluation --profile comparison --ms 5000
+python3 bench/runner.py final runs/evaluation --profile evaluation --ms 5000
 ```
 
 The runner chooses the first available CPU by default. Use `--cpu N` to fix

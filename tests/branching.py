@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from problems import pigeonhole, renumber
+from problems import pigeonhole, renumber, ramsey
 
 
 def solve(cnf, policy):
@@ -33,9 +33,9 @@ def restore(proof, inverse):
 if __name__ == "__main__":
     binary = Path(sys.argv[1]).resolve()
     original = pigeonhole(8, 7)
-    for mode in ("ranked", "input", "alternate", "adaptive"):
+    for mode in ("ranked", "input", "alternate", "adaptive", "auto"):
         counts, trace = solve(original, mode)
-        if mode in ("alternate", "adaptive"):
+        if mode in ("alternate", "adaptive", "auto"):
             assert counts["switches"] and 0 < counts["input_decisions"] < counts["decisions"]
         for seed in (17, 2024, 987654):
             mapping = list(range(1, original.variables + 1))
@@ -44,4 +44,7 @@ if __name__ == "__main__":
             renamed, proof = solve(renumber(original, seed), mode)
             assert renamed == counts, (mode, counts, renamed)
             assert restore(proof, inverse) == trace, mode
-    print("PASS: identical counters and proof traces under 12 variable renamings")
+    assert solve(original, "auto") == solve(original, "adaptive")
+    sparse = ramsey(9, 3, 4)
+    assert solve(sparse, "auto") == solve(sparse, "ranked")
+    print("PASS: 15 identical renamed traces and both auto selection paths")

@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from checks import digest, parse_output
-from config import CONFIG, DEPS, KSAT, MEASURE, command
+from config import CONFIG, DEPS, MEASURE, command, project
 from records import load_run, read_csv, validate_audit, validate_witnesses
 from runner import measure
 
@@ -30,7 +30,7 @@ def plan(rows, mode):
     for name, timings in sorted(cases.items()):
         capable = [s for s in timings if s not in ("minisat", "dpll")]
         capable.sort(key=lambda s: (statistics.median(timings[s]), s))
-        own = [s for s in capable if CONFIG[s][0] == KSAT]
+        own = [s for s in capable if project(s)]
         if mode == "full":
             chosen = capable
         elif mode == "ksat":
@@ -52,7 +52,7 @@ def verification(cmd, work, args, success):
 
 def verify_one(args, source, name, solver, n):
     cnf = source / f"{name}.cnf"
-    own = CONFIG[solver][0] == KSAT
+    own = project(solver)
     with tempfile.TemporaryDirectory(dir=args.directory) as tmp:
         work = Path(tmp)
         proof, lrat = work / "proof.drat", work / "proof.lrat"

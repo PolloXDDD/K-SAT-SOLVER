@@ -18,7 +18,7 @@ Read DIMACS CNF from FILE or standard input.
 CDCL options:
   --proof=PATH                    Create a new textual DRAT proof file
   --branch=POLICY                 vsids (default), fixed, ranked, input,
-                                  alternate or adaptive
+                                  alternate, adaptive or auto
   --phase=saved|negative|positive Decision polarity (default saved)
   --restart=luby|glue|none        Restart schedule (default luby)
   --reduce=N                      Reduce every N conflicts (default 2000, 0 disables)
@@ -68,6 +68,7 @@ Command parse_command(int argc, char** argv) {
             else if (arg == "--branch=ranked") opt.branching = ksat::Branching::ranked;
             else if (arg == "--branch=input") opt.branching = ksat::Branching::input;
             else if (arg == "--branch=alternate") opt.branching = ksat::Branching::alternate;
+            else if (arg == "--branch=auto") opt.branching = ksat::Branching::automatic;
             else if (arg == "--branch=adaptive") opt.branching = ksat::Branching::adaptive;
             else if (arg == "--phase=saved") opt.phase = ksat::Phase::saved;
             else if (arg == "--phase=negative") opt.phase = ksat::Phase::negative;

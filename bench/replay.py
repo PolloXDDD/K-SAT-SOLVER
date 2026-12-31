@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from audit import plan, verify_one
-from config import CONFIG, KSAT
+from config import CONFIG, project
 from records import load_run, validate_audit, validate_witnesses
 from report import write_reports
 from suite import generate
@@ -45,7 +45,7 @@ def replay(args):
         args.keep = False
         for row in proofs:
             solver, name = row["solver"], row["instance"]
-            if args.proofs == "ksat" and CONFIG[solver][0] != KSAT:
+            if args.proofs == "ksat" and not project(solver):
                 continue
             regenerated = verify_one(args, inputs, name, solver, sizes[name])
             same = regenerated["proof_sha256"] == row["proof_sha256"]

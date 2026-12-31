@@ -15,7 +15,7 @@ bool propagate(const Formula& formula, Model& model, Clause& trail, int& next, S
     do {
         before = trail.size();
         next = 0;
-        for (const Clause& clause : formula.clauses) {
+        for (const auto& clause : formula.clauses) {
             int free = 0, candidate = 0;
             bool satisfied = false;
             for (int lit : clause) {

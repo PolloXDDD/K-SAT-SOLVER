@@ -3,6 +3,7 @@
 from pathlib import Path
 
 KSAT = "build/ksat"
+VECTOR = "build/vector/ksat"
 DEPS = Path(".deps/bin")
 MEASURE = "build/measure"
 CONFIG = {
@@ -18,6 +19,8 @@ CONFIG = {
     "no-minimize": [KSAT, "--branch=vsids", "--no-minimize"],
     "no-reduce": [KSAT, "--branch=vsids", "--reduce=0"],
     "dpll": [KSAT, "--engine=dpll"],
+    "auto": [KSAT, "--branch=auto"],
+    "vector": [VECTOR, "--branch=vsids"],
     "cadical": [str(DEPS / "cadical"), "-q"],
     "minisat": [str(DEPS / "minisat"), "-verb=0"],
     "kissat": [str(DEPS / "kissat"), "-q"],
@@ -26,15 +29,23 @@ COUNTERS = ("decisions", "implications", "conflicts", "propagations", "learned",
             "minimized", "restarts", "reductions", "deleted", "input_decisions",
             "switches", "glue_sum")
 PROFILES = {
-    "development": list(CONFIG)[:-3],
+    "development": ["vsids", "fixed", "ranked", "input", "alternate", "adaptive", "glue",
+                    "no-restart", "negative", "no-minimize", "no-reduce", "dpll"],
+    "followup": ["vsids", "ranked", "adaptive", "auto"],
+    "storage": ["vsids", "vector"],
     "comparison": ["vsids", "adaptive", "cadical", "minisat", "kissat"],
-    "all": list(CONFIG),
+    "evaluation": ["vsids", "adaptive", "auto", "cadical", "minisat", "kissat"],
+    "all": [s for s in CONFIG if s != "vector"],
 }
+
+
+def project(name):
+    return CONFIG[name][0] in (KSAT, VECTOR)
 
 
 def command(name, cnf, result, proof=None, stats=False):
     args = list(CONFIG[name])
-    if args[0] == KSAT:
+    if project(name):
         if stats:
             args.append("--stats")
         if proof:

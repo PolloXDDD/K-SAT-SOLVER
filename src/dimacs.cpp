@@ -58,6 +58,7 @@ Formula parse(std::istream& in) {
             if (result.variables < 0 || result.variables > 10000000 || expected < 0 || !token(line).empty())
                 invalid(lineno, "invalid header counts or extra fields");
             signs.resize(result.variables + 1);
+            result.clauses.reserve(expected);
             continue;
         }
         if (expected == -1) invalid(lineno, "clause before header");
@@ -69,7 +70,7 @@ Formula parse(std::istream& in) {
                 // Count the original clause, even when it is always true.
                 ++read;
                 for (int x : clause) signs[std::abs(x)] = 0;
-                if (!tautology) result.clauses.push_back(std::move(clause));
+                if (!tautology) result.clauses.append(clause);
                 clause.clear();
                 tautology = false;
             } else if (value(signs, lit) < 0) {
