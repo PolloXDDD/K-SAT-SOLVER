@@ -56,6 +56,20 @@ Only CDCL generates proofs. The checker validates each required addition by
 reverse unit propagation and can export a trace for the second checker.
 A file produced by a SAT, UNKNOWN or interrupted run is not a refutation.
 
+## Experimental branching
+
+```sh
+build/ksat --branch=adaptive --stats examples/unsat.cnf
+python3 bench/suite.py dev
+build/ksat --branch=adaptive --stats runs/dev/inputs/php-9-8-renamed.cnf
+```
+
+At restarts, the adaptive policy uses the quality of learned clauses to choose
+between variable activity and first appearance in the input. See the
+[experiment and six controls](docs/branching.md) for the design and an early
+result on variable renaming. The two-variable example normally finishes
+before a restart. The larger example exercises the selector.
+
 ## Experiments
 
 Run `build/ksat --help` for the full set of controls. For example, compare

@@ -17,7 +17,8 @@ Read DIMACS CNF from FILE or standard input.
 
 CDCL options:
   --proof=PATH                    Create a new textual DRAT proof file
-  --branch=vsids|fixed            Variable order (default vsids)
+  --branch=POLICY                 vsids (default), fixed, ranked, input,
+                                  alternate or adaptive
   --phase=saved|negative|positive Decision polarity (default saved)
   --restart=luby|glue|none        Restart schedule (default luby)
   --reduce=N                      Reduce every N conflicts (default 2000, 0 disables)
@@ -64,6 +65,10 @@ Command parse_command(int argc, char** argv) {
             else if (key == "--reduce") opt.reduce_interval = limit(param);
             else if (arg == "--branch=vsids") opt.branching = ksat::Branching::vsids;
             else if (arg == "--branch=fixed") opt.branching = ksat::Branching::fixed;
+            else if (arg == "--branch=ranked") opt.branching = ksat::Branching::ranked;
+            else if (arg == "--branch=input") opt.branching = ksat::Branching::input;
+            else if (arg == "--branch=alternate") opt.branching = ksat::Branching::alternate;
+            else if (arg == "--branch=adaptive") opt.branching = ksat::Branching::adaptive;
             else if (arg == "--phase=saved") opt.phase = ksat::Phase::saved;
             else if (arg == "--phase=negative") opt.phase = ksat::Phase::negative;
             else if (arg == "--phase=positive") opt.phase = ksat::Phase::positive;
@@ -93,7 +98,9 @@ void print_stats(const ksat::Stats& stats, bool dpll) {
     if (!dpll)
         std::cout << "c propagations " << stats.propagations << "\nc learned " << stats.learned
                   << "\nc minimized " << stats.minimized << "\nc restarts " << stats.restarts
-                  << "\nc reductions " << stats.reductions << "\nc deleted " << stats.deleted << '\n';
+                  << "\nc reductions " << stats.reductions << "\nc deleted " << stats.deleted
+                  << "\nc input_decisions " << stats.input_decisions << "\nc switches " << stats.switches
+                  << "\nc glue_sum " << stats.glue_sum << '\n';
 }
 
 } // namespace

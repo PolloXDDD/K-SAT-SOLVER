@@ -11,13 +11,15 @@ namespace ksat {
 // A variable is removed lazily when it reaches the top while assigned.
 // Backtracking reinserts it only if it has already left the heap.
 class VariableOrder {
+    const std::vector<int>& rank;
     std::vector<int> heap;
     std::vector<int> position;
     std::vector<double> score;
     double increment = 1.0;
 
     bool higher(int x, int y) const {
-        return score[x] > score[y] || (score[x] == score[y] && x < y);
+        if (score[x] != score[y]) return score[x] > score[y];
+        return rank.empty() ? x < y : rank[x] < rank[y];
     }
 
     void exchange(int i, int j) {
@@ -51,7 +53,8 @@ class VariableOrder {
     }
 
 public:
-    explicit VariableOrder(int n) : position(n + 1, -1), score(n + 1) {}
+    VariableOrder(int n, const std::vector<int>& tie_rank)
+        : rank(tie_rank), position(n + 1, -1), score(n + 1) {}
 
     void insert(int v) {
         if (position[v] >= 0) return;

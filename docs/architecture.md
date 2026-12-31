@@ -75,6 +75,10 @@ conflict budget without a conclusion yields UNKNOWN.
 | `--no-minimize` | Retain the original first-UIP cut to measure the cost and value of minimization. |
 | `--reduce=N` | Every N conflicts, consider learned non-binary clauses with LBD above two that are not live reasons. Discard the worse half by descending LBD, then oldest conflict use, then ID. Zero disables reduction. Default N is 2,000. |
 
+The [branching experiment](branching.md) adds `input`, `ranked`, `alternate` and
+`adaptive`. It evaluates encounter-order tie-breaking and a restart-time choice
+between EVSIDS and the order in which variables first occur.
+
 Restart checks run at propagation fixed points with a nonempty decision stack.
 A restart clears decisions and retains root facts, learned clauses, scores
 and saved phases. Reduction frees literal storage and removes both watches

@@ -35,10 +35,13 @@ struct Stats {
     std::uint64_t restarts = 0;
     std::uint64_t reductions = 0;
     std::uint64_t deleted = 0;
+    std::uint64_t input_decisions = 0;
+    std::uint64_t switches = 0;
+    std::uint64_t glue_sum = 0;
 };
 
 enum class Restart { luby, glue, none };
-enum class Branching { vsids, fixed };
+enum class Branching { vsids, fixed, input, alternate, adaptive, ranked };
 enum class Phase { saved, negative, positive };
 
 struct Options {

@@ -1,5 +1,5 @@
 #include "solver.hpp"
-#include "heuristics.hpp"
+#include "branching.hpp"
 #include "proof.hpp"
 
 #include <algorithm>
@@ -41,7 +41,7 @@ class Search {
     std::vector<int> trail;
     std::vector<std::size_t> boundary;
     std::size_t head = 0;
-    VariableOrder order;
+    Decisions order;
     RestartSchedule schedule;
 
     std::vector<std::vector<Watch>> watches;
@@ -99,7 +99,7 @@ class Search {
                 if (value(model, unit) < 0) return false;
                 if (!value(model, unit)) imply(unit, {});
             } else {
-                for (int lit : clause) order.insert(std::abs(lit));
+                for (int lit : clause) order.encounter(std::abs(lit));
                 attach(clause, 0);
             }
         }
@@ -117,7 +117,7 @@ class Search {
 public:
     Search(int n, const Options& config)
         : options(config), proof(config.proof_path), model(n + 1), saved(n + 1, -1),
-          level(n + 1), reason(n + 1), order(n), schedule(config.restart),
+          level(n + 1), reason(n + 1), order(n, config.branching), schedule(config.restart),
           watches(2 * (n + 1)), next_reduction(config.reduce_interval),
           seen(n + 1), level_seen(n + 1) {}
 
@@ -190,7 +190,7 @@ void Search::backtrack(int target) {
         trail.pop_back();
         model[v] = 0;
         reason[v] = {};
-        order.insert(v);
+        order.unassign(v);
     }
     boundary.resize(target);
     head = mark; // all assignments at retained levels were fully propagated
@@ -218,7 +218,7 @@ int Search::analyze(const Clause& conflict) {
         const int v = std::abs(lit);
         if (!level[v] || seen[v] == stats.conflicts) return;
         seen[v] = stats.conflicts;
-        if (options.branching == Branching::vsids) order.bump(v);
+        order.bump(v);
         if (level[v] == depth()) ++open;
         else learned.push_back(lit);
     };
@@ -245,7 +245,6 @@ int Search::analyze(const Clause& conflict) {
             for (std::size_t i = 1; i < record.lits.size(); ++i) visit(record.lits[i]);
         }
     }
-    if (options.branching == Branching::vsids) order.decay();
 
     int target = 0;
     int glue = 1;
@@ -269,6 +268,8 @@ int Search::analyze(const Clause& conflict) {
         ++keep;
     }
     learned.resize(keep);
+    order.learned(glue);
+    stats.glue_sum += glue;
     schedule.observe(glue);
     proof.add(learned);
     ++stats.learned;
@@ -331,10 +332,14 @@ Status Search::solve() {
         if (depth() && schedule.due()) {
             ++stats.restarts;
             backtrack(0);
+            const bool was_input = order.input();
+            order.restart();
+            stats.switches += (was_input != order.input());
             schedule.reset();
             continue;
         }
         ++stats.decisions;
+        stats.input_decisions += order.input();
         boundary.push_back(trail.size());
         const bool positive = options.phase == Phase::saved ? saved[v] > 0
                                                            : options.phase == Phase::positive;

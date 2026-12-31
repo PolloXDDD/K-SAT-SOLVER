@@ -1,4 +1,4 @@
-#include "heuristics.hpp"
+#include "branching.hpp"
 #include "solver.hpp"
 
 #include <cstdint>
@@ -73,6 +73,14 @@ void test_schedules() {
 
 int main() {
     test_schedules();
+    ksat::BranchPolicy policy(ksat::Branching::adaptive);
+    int input_count = 0;
+    for (int epoch = 0; epoch < 100; ++epoch) {
+        input_count += policy.input();
+        for (int i = 0; i < 100; ++i) policy.observe(policy.input() ? 2 : 20);
+        policy.restart();
+    }
+    require(input_count > 70 && input_count < 100, "UCB1 did not favor the stronger arm");
     std::mt19937 rng(2024);
     constexpr int total = 20000;
     int sat = 0;
@@ -84,9 +92,9 @@ int main() {
         ksat::Options opt;
         opt.reduce_interval = i % 4;
         opt.minimize = (i / 4) % 2;
-        if ((i / 8) % 2) opt.branching = ksat::Branching::fixed;
-        opt.phase = static_cast<ksat::Phase>((i / 16) % 3);
-        opt.restart = static_cast<ksat::Restart>((i / 48) % 3);
+        opt.branching = static_cast<ksat::Branching>((i / 8) % 6);
+        opt.phase = static_cast<ksat::Phase>((i / 48) % 3);
+        opt.restart = static_cast<ksat::Restart>((i / 144) % 3);
         const auto result = ksat::cdcl(f, opt);
         const auto baseline = ksat::dpll(f, {});
         for (const auto* answer : {&result, &baseline}) {
