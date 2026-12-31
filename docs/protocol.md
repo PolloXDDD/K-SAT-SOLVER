@@ -114,3 +114,48 @@ invocation with `--resume` validates the stored plan, input and binary hashes
 and completed job order before continuing. Output includes the original
 metadata, canonical input manifest, a CSV of raw rows and deduplicated
 witnesses. Generate inputs alone with `python3 bench/suite.py final`.
+
+## Certification, scoring and replay
+
+After the timing phase, run the following commands.
+
+```sh
+python3 bench/audit.py runs/check --mode full
+python3 bench/audit.py runs/development --mode case
+python3 bench/report.py runs/development --export results/development
+python3 bench/audit.py runs/evaluation --mode full
+python3 bench/report.py runs/evaluation --export results/evaluation
+python3 bench/replay.py results/evaluation
+```
+
+The audit checks trial order and counts, status, exit code, model, hashes and
+known answers. It requires the binaries used for timing. In `case` mode one
+refutation per distinct UNSAT input suffices. Among successful proof producers
+it prefers the project configuration with the lowest median completed time,
+then a capable reference. In `ksat` mode it requests proofs from every
+successful project CDCL variant, falling back to a reference if necessary.
+In `full` mode it checks every successful proof producer on each distinct
+UNSAT input. If only proofless engines succeeded it requests a separate
+CaDiCaL refutation. Redundant timed repetitions share a single certification
+run for that configuration and input.
+
+The proof run has separate limits of 120 seconds for the producer, 600 seconds
+per checker, and 3,072 MiB of address space per process. DRAT-trim must report
+`s VERIFIED` and return zero. For project proofs the checker runs in RUP-only
+mode, exports LRAT, and a separate `lrat-check` execution must also verify.
+This is an independent software check. Neither tool is a formally verified
+kernel. Reference DRAT can include stronger RAT steps. Input, proof and model
+hashes bind the logs to specific artifacts. The archive omits potentially
+large traces. Pass `--keep` to retain them locally, or regenerate them from
+the pinned code. Add `--resume` to continue an interrupted audit with the
+same parameters and binaries.
+
+The scoring tool rejects incomplete schedules or missing verification.
+Each exported directory contains raw trials, the input manifest, a compressed
+witness archive, the proof ledger, environment and compiler details and
+recomputed tables. The default replay regenerates the inputs, validates each
+distinct input and model pair and recomputes the CSV summaries. It checks
+proof coverage and log integrity only. Use `--proofs ksat` or `--proofs all`
+to regenerate and verify the actual refutations, optionally with `--identical`
+to compare their bytes. Replay with proof generation requires built binaries.
+Different compilers can produce different valid search traces.
