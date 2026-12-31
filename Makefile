@@ -27,6 +27,7 @@ test: $(PROGRAM) $(BUILD)/search-test
 	python3 tests/check.py $(PROGRAM) --engine=dpll
 	python3 tests/proof.py $(PROGRAM)
 	PYTHONPATH=bench python3 tests/branching.py $(PROGRAM)
+	PYTHONPATH=bench python3 tests/bench.py
 
 sanitize:
 	$(MAKE) BUILD=build/sanitize CXXFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie" LDFLAGS=-no-pie test

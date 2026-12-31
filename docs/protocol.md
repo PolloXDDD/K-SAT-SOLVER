@@ -1,0 +1,116 @@
+# Benchmark protocol
+
+This plan fixes the development and evaluation sets before measuring their
+solver runtimes. Experiments are local. No entry to a competition is implied.
+
+## Questions
+
+1. Does encounter-order tie-breaking remove sensitivity to bijective variable
+   renaming? Does that help when the clause order changes?
+2. Does adaptive selection improve on both of its component policies and on
+   blind alternation? What happens on different families?
+3. Which individual CDCL controls matter here? How do the original EVSIDS
+   configuration and the adaptive variant compare with three complete
+   reference solvers, including memory use and timeouts?
+
+## Scope and splits
+
+The manifest generator in [suite.py](../bench/suite.py) is the source of
+truth for parameters. Inputs are fixed before trial order is shuffled.
+
+| Split | Instances | Use |
+|---|---:|---|
+| smoke | 8 | Exercise every solver adapter and checker |
+| dev | 32 | Compare 12 configurations and inform design changes |
+| structured | 40 | Five generated families, eight cases each |
+| satlib | 305 | All cases from four public archives |
+| final | 345 | Union of structured and satlib, held out from tuning |
+
+The development set contains paired pigeonhole renamings, a shuffled clause
+order, queens, graph coloring, Ramsey, Schur, van der Waerden and seeded
+random 3-CNF cases. Published pilot observations concern development cases.
+No two generated input files across smoke, dev, structured and satlib have
+the same SHA-256. These splits share problem families. Renamings in a split
+are paired observations and are not statistically independent.
+
+The external set uses entire [SATLIB archives at UBC](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html).
+There are 100 instances each of flat200-479 graph coloring, uf250-1065 and
+uuf250-1065 random 3-SAT, and five DIMACS pigeonhole instances. Source archive
+digests are pinned in [satlib.py](../bench/satlib.py). The importer reads
+only regular CNF members into memory, strips comments and the legacy percent
+trailer and reconstructs one clause per line without reordering literals or
+clauses. No archive paths are extracted. The runner also hashes every
+canonical CNF. The 345 evaluation cases have 221 SAT and 124 UNSAT labels.
+
+## Competition guidance and local changes
+
+The [2024 Main Track](https://satcompetition.github.io/2024/tracks.html#main)
+is sequential, with 5,000 seconds and 128 GB per instance, SAT and UNSAT
+certificates and PAR-2 scoring. The [metadata](https://satcompetition.github.io/2024/downloads/meta.csv)
+list 400 competition instances. We use different instances, a shorter
+wall-clock budget, a local shared Linux machine and no StarExec ranking.
+The [format rules](https://satcompetition.github.io/2024/output.html) allow
+partial models that satisfy every clause. The [competition rules](https://satcompetition.github.io/2024/rules.html)
+treat a wrong answer as disqualifying. Here disagreement, a bad model, a
+crash or a failed required certificate check invalidates a report.
+
+* **Development.** Run all twelve project configurations in the development
+  profile three times each, with statistics enabled and a 2,000 ms limit.
+  Include the deliberately simple DPLL control. Single-switch ablations use
+  VSIDS, Luby restarts, saved phases, minimization and reduction every 2,000
+  conflicts as the reference point. The switching controls use ranked ties.
+* **Evaluation.** Compare VSIDS and adaptive branching with CaDiCaL 1.9.4,
+  MiniSAT 2.2.0 (simplifying driver) and Kissat sc2024. Use three rounds,
+  a 5,000 ms limit and no statistics output. Any further candidate selected
+  on development data must be identified before starting evaluation.
+* **Resources.** One process at a time, the same CPU affinity, and a 1,024
+  MiB address-space limit per solver. Record both wall and CPU times, plus
+  child peak resident memory in KiB via Linux `wait4`. The address-space
+  ceiling and measured resident set are different quantities. Run on
+  uncompressed files with the same bytes for all solvers. The timed interval
+  includes process creation, loading, preprocessing, solving and writing the
+  answer. The small C supervisor avoids inheriting the Python driver's large
+  memory footprint in the measured child. No cache flushing or CPU isolation
+  is assumed. A shared host can introduce jitter.
+* **Order.** The seed is 2024. In each round first shuffle instances, then
+  shuffle solver order separately on each instance. Each trial is a fresh
+  process. The order and individual observations are retained.
+* **Correctness.** Timed runs write models and omit proof logging for all
+  solvers, including the two engines without proof support (DPLL and MiniSAT).
+  Check every SAT model against all original canonical clauses, reject an
+  invalid status or exit code and compare answers across trials and against
+  known labels. Re-run UNSAT instances outside the timer for independent
+  proof checking. A verified proof establishes the formula's status. It
+  cannot certify the internal reasoning of a different, proofless program.
+  This separates checking overhead and prevents a proof-logging cost from
+  falling on just some solvers.
+* **Scoring.** Each solved trial contributes its measured wall seconds.
+  A timeout or UNKNOWN contributes twice the wall limit. Calculate the sum
+  over instances for each round, average these sums across rounds, and
+  divide by the instance count for mean PAR-2. Lower is better. Report
+  solve counts, timeout counts, peak RSS and results broken down by family.
+  Medians of times on solved cases alone are susceptible to selection bias.
+  The public archives dominate the pooled score, so also show the two
+  evaluation splits separately. Do not infer a general speedup from quick
+  cases near process startup time.
+
+## Commands
+
+Run from a clean checkout on Linux with GCC, GNU Make, Git, zlib development
+headers and Python 3.10+.
+
+```sh
+make -j2 all build/measure
+make refs
+make test test-measure
+python3 bench/runner.py smoke runs/check --profile all --repeats 1 --ms 1000 --stats
+python3 bench/runner.py dev runs/development --profile development --ms 2000 --stats
+python3 bench/runner.py final runs/evaluation --profile comparison --ms 5000
+```
+
+The runner chooses the first available CPU by default. Use `--cpu N` to fix
+another one. Use a new directory for each experiment. Repeating the same
+invocation with `--resume` validates the stored plan, input and binary hashes
+and completed job order before continuing. Output includes the original
+metadata, canonical input manifest, a CSV of raw rows and deduplicated
+witnesses. Generate inputs alone with `python3 bench/suite.py final`.
