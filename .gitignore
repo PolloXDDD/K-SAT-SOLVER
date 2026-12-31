@@ -1,0 +1,6 @@
+/build/
+/.deps/
+/runs/
+__pycache__/
+*.py[cod]
+/proof.out
